@@ -461,3 +461,14 @@ section[id]{scroll-margin-top:5.5rem}
 .status-more .plist em{font-size:.7rem;color:rgba(193,183,168,.72);margin-top:.1rem}
 .status-more a{text-decoration:none}
 .status-more a:hover b{color:var(--accent)}
+
+.playtape-intro{margin:0 0 1.35rem;color:var(--muted);max-width:34rem}
+.playtape-wordmark{display:block;width:100%;max-width:22rem;height:auto;margin:.75rem 0 1rem}
+.playtape-figure{margin:0;min-width:0}
+.playtape-figure figcaption{margin:.75rem 0 0;text-align:center;font-size:.85rem}
+.playtape-workflow{margin-top:2rem}
+.playtape-steps{margin:0}
+.playtape-steps dt{font-size:1.05rem;font-weight:700;margin:0 0 .4rem}
+.playtape-steps dd{color:var(--muted);margin:0 0 1rem;padding:0 0 1rem;border-bottom:1px solid var(--line)}
+.playtape-steps dd:last-child{border:0;margin-bottom:0;padding-bottom:0}
+@media(min-width:1080px){#opensource .side-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
