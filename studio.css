@@ -471,4 +471,4 @@ section[id]{scroll-margin-top:5.5rem}
 .playtape-steps dt{font-size:1.05rem;font-weight:700;margin:0 0 .4rem}
 .playtape-steps dd{color:var(--muted);margin:0 0 1rem;padding:0 0 1rem;border-bottom:1px solid var(--line)}
 .playtape-steps dd:last-child{border:0;margin-bottom:0;padding-bottom:0}
-@media(min-width:1080px){#opensource .side-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1080px){#opensource .side-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
