@@ -1,27 +1,30 @@
-/* Erza Studio: language switch, screenshot lightbox, home page puzzle. No dependencies, no network. */
+/* Erza Studio page: language switch, screenshot lightbox, scroll reveal, soft hero canvas. No dependencies, no network. The chosen language is the only thing stored. */
 (function () {
   "use strict";
   var root = document.documentElement;
-  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
-  var isPl = function () { return root.getAttribute("data-lang") === "pl"; };
 
-  /* language: browser language first; a click on the switch is remembered on this device */
+  /* language: browser language by default, a click on the switch is remembered on this device */
   function setLang(l) {
     root.setAttribute("data-lang", l);
     root.lang = l;
     $$(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-set") === l)); });
-    $$("[data-al-pl]").forEach(function (el) { el.setAttribute("aria-label", el.getAttribute("data-al-" + l)); });
-    var t = $("title");
-    if (!t.getAttribute("data-en")) t.setAttribute("data-en", t.textContent);
-    t.textContent = t.getAttribute("data-" + l) || t.getAttribute("data-en");
-    $$("meta[data-pl]").forEach(function (m) { m.setAttribute("content", m.getAttribute("data-" + l)); });
-    document.dispatchEvent(new Event("erza:lang"));
+    $$("[data-al-pl]").forEach(function (el) { el.setAttribute("aria-label", el.getAttribute(l === "pl" ? "data-al-pl" : "data-al-en")); });
+    var t = $("title"); if (t) { if (!t.getAttribute("data-en")) t.setAttribute("data-en", t.textContent); t.textContent = (l === "pl" && t.getAttribute("data-pl")) || t.getAttribute("data-en"); }
+    var md = $('meta[name="description"]');
+    if (md && md.getAttribute("data-pl")) md.setAttribute("content", md.getAttribute(l === "pl" ? "data-pl" : "data-en"));
+    var ot = $('meta[property="og:title"]');
+    if (ot && ot.getAttribute("data-pl")) ot.setAttribute("content", ot.getAttribute(l === "pl" ? "data-pl" : "data-en"));
+    var od = $('meta[property="og:description"]');
+    if (od && od.getAttribute("data-pl")) od.setAttribute("content", od.getAttribute(l === "pl" ? "data-pl" : "data-en"));
+    document.dispatchEvent(new CustomEvent("erza:lang", { detail: l }));
   }
+  var nav = (navigator.languages && navigator.languages[0]) || navigator.language || "en";
   var saved = null;
   try { saved = localStorage.getItem("lang"); } catch (e) { /* storage blocked */ }
-  setLang(saved === "pl" || saved === "en" ? saved : /^pl/i.test(navigator.language || "") ? "pl" : "en");
+  setLang(saved === "pl" || saved === "en" ? saved : /^pl/i.test(nav) ? "pl" : "en");
   $$(".lang button").forEach(function (b) {
     b.addEventListener("click", function () {
       setLang(b.getAttribute("data-set"));
@@ -31,110 +34,125 @@
 
   /* screenshot lightbox: any .frame button opens its visible (current-language) image full size */
   var frames = $$(".frame");
-  if (frames.length) {
+  if (frames.length && window.HTMLDialogElement) {
     var dlg = document.createElement("dialog"); dlg.className = "lb";
-    dlg.innerHTML = '<button type="button">✕</button><img alt=""><p></p>';
+    dlg.innerHTML = '<button type="button" aria-label="Close">✕</button><img alt=""><p></p>';
     document.body.appendChild(dlg);
-    $("button", dlg).addEventListener("click", function () { dlg.close(); });
+    var dImg = $("img", dlg), dCap = $("p", dlg), dBtn = $("button", dlg);
+    dBtn.addEventListener("click", function () { dlg.close(); });
     dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
     frames.forEach(function (f) {
       f.addEventListener("click", function () {
-        var img = $$("img", f).filter(function (i) { return i.offsetParent !== null; })[0];
+        var img = $$("img", f).filter(function (i) { return i.offsetParent !== null; })[0] || $("img", f);
         if (!img) return;
-        var big = $("img", dlg);
-        big.src = img.currentSrc || img.src; big.alt = img.alt; $("p", dlg).textContent = img.alt;
-        $("button", dlg).setAttribute("aria-label", isPl() ? "Zamknij" : "Close");
+        dImg.src = img.currentSrc || img.src; dImg.alt = img.alt; dCap.textContent = img.alt;
+        dBtn.setAttribute("aria-label", root.getAttribute("data-lang") === "pl" ? "Zamknij" : "Close");
         dlg.showModal();
       });
     });
+  } else {
+    frames.forEach(function (f) { f.style.cursor = "default"; });
   }
 
-  var puzzle = $(".puzzle");
-  if (puzzle) initPuzzle(puzzle);
+  if (reduce) { initHero(true); return; }
+  root.classList.add("anim");
 
-  /* A small Flaskle level. Each color is a project; a full bottle turns into its link.
-     The HTML ships the solved state, so without JavaScript the shelf is a plain list of links. */
-  function initPuzzle(box) {
-    var CAP = 3;
-    var P = {
-      f: ["Flaskle", "flaskle/", "żółty", "yellow"], s: ["Sippo", "sippo/", "turkusowy", "teal"], p: ["PlayTape", "playtape/", "fioletowy", "violet"],
-      e: ["FrameHub", "framehub/", "pomarańczowy", "orange"], b: ["PCO", "pco/", "niebieski", "blue"], a: ["Affix", "affix/", "kremowy", "cream"]
-    };
-    var level = box.getAttribute("data-level").split(",");
-    var solved = Object.keys(P).map(function (k) { return k + k + k; }).concat("", "");
-    var shelf = $(".shelf", box), bar = $(".puzzle-bar", box), status = $("[role=status]", box);
-    var state = solved.slice(), picked = -1, busy = false, played = false;
+  /* reveal */
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting || e.boundingClientRect.bottom < 0) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    $$(".reveal").forEach(function (el) { io.observe(el); });
+  } else { $$(".reveal").forEach(function (el) { el.classList.add("in"); }); }
 
-    while (shelf.children.length < level.length) shelf.appendChild(shelf.children[0].cloneNode(true));
-    var items = $$("li", shelf), flasks = items.map(function (li) { return $("button", li); });
-
-    var full = function (b) { return b.length === CAP && b === b[0] + b[0] + b[0]; };
-    var done = function () { return state.every(function (b) { return !b || full(b); }); };
-    function pourable(from, to) {
-      var a = state[from], b = state[to], c = a[a.length - 1];
-      if (from === to || !a || full(a) || b.length === CAP || (b && b[b.length - 1] !== c)) return 0;
-      var run = 0;
-      while (a[a.length - 1 - run] === c) run++;
-      return Math.min(run, CAP - b.length);
-    }
-
-    function render(fresh, count) {
-      var pl = isPl();
-      items.forEach(function (li, i) {
-        var b = state[i], btn = flasks[i], link = $("a", li), ok = full(b);
-        btn.innerHTML = b.split("").map(function (c, n) { return '<i class="c-' + c + (i === fresh && n >= b.length - count ? " new" : "") + '"></i>'; }).join("");
-        btn.disabled = ok;
-        btn.classList.toggle("up", i === picked);
-        btn.setAttribute("aria-pressed", String(i === picked));
-        btn.setAttribute("aria-label", (pl ? "Butelka " : "Bottle ") + (i + 1) + ": " +
-          (b ? b.split("").map(function (c) { return P[c][pl ? 2 : 3]; }).join(", ") + (pl ? " (od dołu)" : " (from the bottom)") : pl ? "pusta" : "empty"));
-        link.hidden = !ok;
-        if (ok) { link.textContent = P[b[0]][0]; link.href = P[b[0]][1]; }
-      });
-      status.textContent = done()
-        ? (pl ? (played ? "Ułożone! Wybierz butelkę i zobacz projekt." : "Wybierz butelkę i zobacz projekt.") : (played ? "Sorted! Pick a bottle to see its project." : "Pick a bottle to see its project."))
-        : (pl ? "Dotknij butelki, potem drugiej, żeby przelać. Pełna butelka to jeden projekt." : "Tap a bottle, then another one to pour. A full bottle is one project.");
-    }
-    function set(next) { state = next.slice(); picked = -1; played = false; render(); }
-
-    function pour(from, to, n) {
-      var move = function () {
-        var c = state[from].slice(-n);
-        state[from] = state[from].slice(0, -n);
-        state[to] += c;
-        picked = -1; played = true;
-        render(to, n);
-      };
-      if (reduce) { move(); return; }
-      busy = true;
-      var a = flasks[from], r = a.getBoundingClientRect(), q = flasks[to].getBoundingClientRect();
-      var right = q.left >= r.left, tilt = right ? 62 : -62;
-      var over = "translate(" + (q.left - r.left + (right ? -1 : 1) * r.height * .52) + "px," + (q.top - r.top - r.height * .52) + "px) rotate(" + tilt + "deg)";
-      a.style.zIndex = 2;
-      a.animate([{ transform: "translateY(-18px)" }, { transform: over }], { duration: 300, easing: "ease-in-out", fill: "forwards" }).finished.then(function (first) {
-        move();
-        return a.animate([{ transform: over }, { transform: over, offset: .35 }, { transform: "none" }], { duration: 480, easing: "ease-in-out" }).finished.then(function () { first.cancel(); });
-      }).finally(function () { a.style.zIndex = ""; busy = false; });
-    }
-
-    flasks.forEach(function (btn, i) {
-      btn.addEventListener("click", function () {
-        if (busy) return;
-        if (picked < 0) { if (state[i]) { picked = i; render(); } return; }
-        var n = pourable(picked, i);
-        if (n) { pour(picked, i, n); return; }
-        picked = picked === i || !state[i] ? -1 : i;
-        render();
-      });
+  /* pointer glow on cards */
+  $$(".glow").forEach(function (c) {
+    c.addEventListener("pointermove", function (e) {
+      var r = c.getBoundingClientRect();
+      c.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      c.style.setProperty("--my", (e.clientY - r.top) + "px");
     });
-    $("[data-reset]", box).addEventListener("click", function () { if (!busy) set(level); });
-    $("[data-solve]", box).addEventListener("click", function () { if (!busy) set(solved); });
-    document.addEventListener("erza:lang", function () { render(); });
+  });
 
-    /* visitors first see which color is which project, then the colors get mixed */
-    bar.hidden = false;
-    render();
-    busy = true;
-    setTimeout(function () { busy = false; set(level); }, reduce ? 0 : 1600);
+  /* app wall in the hero: layers shift a little with the pointer */
+  var wall = $(".wall");
+  if (wall && matchMedia("(hover: hover)").matches) {
+    $(".hero").addEventListener("pointermove", function (e) {
+      wall.style.setProperty("--px", (e.clientX / innerWidth - .5).toFixed(3));
+      wall.style.setProperty("--py", (e.clientY / innerHeight - .5).toFixed(3));
+    });
+  }
+
+  initHero(false);
+
+
+  /* hero: soft drifting shapes and drops on a canvas (paused offscreen / in background tabs) */
+  function initHero(still) {
+    var cv = $("#bg"); if (!cv || !cv.getContext) return;
+    var ctx = cv.getContext("2d"), W = 0, H = 0, dpr = 1, items = [], drops = [], sprites = [];
+    var COLORS = ["#E07A5F", "#E9B26B", "#7FA88A", "#C98B7A", "#8AA6A0", "#D98E73", "#A8B57A", "#E3A86F"];
+    var seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+
+    function sprite(color, kind) {
+      var s = document.createElement("canvas"); s.width = 160; s.height = 160;
+      var c = s.getContext("2d"); c.translate(80, 80);
+      function path() {
+        c.beginPath();
+        if (kind === 0) { c.arc(0, 0, 42, 0, 6.2832); }
+        else if (kind === 1) { var r = 14, w = 38; c.moveTo(-w + r, -w); c.arcTo(w, -w, w, w, r); c.arcTo(w, w, -w, w, r); c.arcTo(-w, w, -w, -w, r); c.arcTo(-w, -w, w, -w, r); }
+        else if (kind === 2) { for (var i = 0; i < 6; i++) { var a = Math.PI / 3 * i + Math.PI / 6; c[i ? "lineTo" : "moveTo"](Math.cos(a) * 44, Math.sin(a) * 44); } }
+        else if (kind === 3) { c.moveTo(0, -48); c.lineTo(34, 0); c.lineTo(0, 48); c.lineTo(-34, 0); }
+        else { c.arc(0, 0, 30, 0, 6.2832); }
+        c.closePath();
+      }
+      path(); c.shadowColor = color; c.shadowBlur = 22; c.globalAlpha = kind === 4 ? .5 : .28; c.fillStyle = color; c.fill();
+      c.shadowBlur = 0; c.globalAlpha = .55; c.strokeStyle = color; c.lineWidth = 2; c.stroke();
+      return s;
+    }
+    COLORS.forEach(function (col, i) { sprites.push(sprite(col, i % 5)); });
+
+    function build() {
+      var n = W < 700 ? 6 : 10; items = []; drops = [];
+      for (var i = 0; i < n; i++) {
+        var depth = .35 + rnd() * .9;
+        items.push({ x: rnd() * W, y: rnd() * (H + 120) - 60, s: depth * (W < 700 ? .5 : .75), vy: 3 + depth * 7, vx: (rnd() - .5) * 3,
+          r: (rnd() - .5) * .8, vr: (rnd() - .5) * .03, sp: sprites[i % sprites.length], a: .12 + depth * .2 });
+      }
+      for (var j = 0; j < 18; j++) drops.push({ x: rnd() * W, y: rnd() * H, r: 1.2 + rnd() * 3, vy: 4 + rnd() * 12, c: COLORS[j % COLORS.length], a: .18 + rnd() * .38 });
+    }
+    function size() {
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      var b = cv.getBoundingClientRect(); W = b.width; H = b.height;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); build(); draw(0);
+    }
+    function draw(dt) {
+      ctx.clearRect(0, 0, W, H);
+      var i, it, d;
+      for (i = 0; i < drops.length; i++) {
+        d = drops[i]; d.y -= d.vy * dt; if (d.y < -10) { d.y = H + 10; d.x = rnd() * W; }
+        ctx.globalAlpha = d.a; ctx.fillStyle = d.c; ctx.shadowColor = d.c; ctx.shadowBlur = 14;
+        ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, 6.2832); ctx.fill();
+      }
+      ctx.shadowBlur = 0;
+      for (i = 0; i < items.length; i++) {
+        it = items[i]; it.y -= it.vy * dt; it.x += it.vx * dt; it.r += it.vr * dt;
+        if (it.y < -200) { it.y = H + 200; it.x = rnd() * W; }
+        ctx.save(); ctx.globalAlpha = it.a; ctx.translate(it.x, it.y); ctx.rotate(it.r); ctx.scale(it.s, it.s);
+        ctx.drawImage(it.sp, -it.sp.width / 2, -it.sp.height / 2); ctx.restore();
+      }
+      ctx.globalAlpha = 1;
+    }
+    size();
+    var rt; addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(size, 150); });
+    if (still) return;
+    var run = true, last = 0, vis = true;
+    function frame(t) {
+      if (run && vis) { draw(Math.min(.05, (t - last) / 1000)); }
+      last = t; requestAnimationFrame(frame);
+    }
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { run = es[0].isIntersecting; }).observe(cv);
+    document.addEventListener("visibilitychange", function () { vis = !document.hidden; });
+    requestAnimationFrame(function (t) { last = t; frame(t); });
   }
 })();

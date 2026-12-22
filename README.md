@@ -2,8 +2,8 @@
 
 Static website of Erza Studio, served with GitHub Pages at <https://erza.studio>. No build step and no dependencies: edit the HTML, `studio.css` and `studio.js`, then commit.
 
-- `/`: the puzzle and one color layer per project, then the latest releases.
-- `/flaskle/`, `/sippo/`, `/playtape/`, `/framehub/`, `/pco/`, `/affix/`: app pages. `data-app` on `<body>` picks the color.
+- `/`: hero with all six apps, equal project cards, latest releases, about and contact.
+- `/playtape/`, `/framehub/`, `/pco/`, `/affix/`, `/sippo/`, `/flaskle/`: app pages.
 - `/flaskle/privacy/`: Flaskle privacy policy. `/sortpuzzle/` only redirects to Flaskle.
 
 ## Versions come from GitHub
@@ -17,10 +17,10 @@ Static website of Erza Studio, served with GitHub Pages at <https://erza.studio>
 - Flaskle and Sippo live in private repositories, so their status is edited by hand.
 - GitHub turns scheduled workflows off after 60 days without activity in the repository; it can be turned back on in the Actions tab.
 
-Run `node scripts/check.mjs` after editing: it checks the sync logic, that the puzzle can be solved and that internal links exist.
+Run `node scripts/check.mjs` after editing: it checks the sync logic and that internal links exist.
 
 ## Languages
 
 Every page carries English and Polish in the same HTML; the switch changes `data-lang` on `<html>` and CSS shows the matching `data-l` elements. The browser language decides on the first visit, a click on the switch is remembered in `localStorage`.
 
-Fonts are self-hosted (Baloo 2 and Barlow, SIL OFL, licenses in `fonts/`). The pages make no external requests.
+System fonts only. The pages make no external requests.

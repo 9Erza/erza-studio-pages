@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#07323a">
+<meta name="theme-color" content="#12100e">
 <title data-pl="Affix · Erza Studio">Affix · Erza Studio</title>
 <meta name="description" content="Affix: a free, open-source (GPL-3.0) CPU affinity and CPU Sets manager for Windows. One small .exe: pick the cores for a program once.">
 <link rel="canonical" href="https://erza.studio/affix/">
@@ -17,34 +17,33 @@
 <link rel="stylesheet" href="../studio.css">
 <script>document.documentElement.classList.add("js")</script>
 </head>
-<body class="sub" data-app="affix">
+<body class="sub">
 <a class="skip" href="#main"><span data-l="en">Skip to content</span><span data-l="pl">Przejdź do treści</span></a>
-<header class="top">
-  <a class="brand" href="../" aria-label="Erza Studio"><svg class="mark" viewBox="0 0 24 32" width="24" height="32" aria-hidden="true"><path d="M8 2h8v6l4 4v14a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V12l4-4z" fill="#0d4650"/><path d="M4 14h16v5H4z" fill="#ffc93c"/><path d="M4 19h16v5H4z" fill="#ff6b3d"/><path d="M4 24h16v2a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#a78bff"/><path d="M8 2h8v6l4 4v14a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V12l4-4z" fill="none" stroke="#eef6f4" stroke-width="2"/></svg>Erza Studio</a>
-  <nav aria-label="Projects" data-al-en="Projects" data-al-pl="Projekty"><a href="../flaskle/" data-app="flaskle">Flaskle</a><a href="../sippo/" data-app="sippo">Sippo</a><a href="../playtape/" data-app="playtape">PlayTape</a><a href="../framehub/" data-app="framehub">FrameHub</a><a href="../pco/" data-app="pco">PCO</a><a href="../affix/" data-app="affix" aria-current="page">Affix</a></nav>
-  <div class="lang" role="group" aria-label="Language" data-al-en="Language" data-al-pl="Język"><button type="button" data-set="en" aria-pressed="true" aria-label="English">EN</button><button type="button" data-set="pl" aria-pressed="false" aria-label="Polski">PL</button></div>
-</header>
+<header class="top"><a class="brand" href="../" aria-label="Erza Studio"><span class="dot" aria-hidden="true"></span>ERZA STUDIO</a><nav aria-label="Main" data-al-en="Main" data-al-pl="Główna"><a href="../">Studio</a><a href="../playtape/">PlayTape</a><a href="../framehub/">FrameHub</a><a href="../pco/">PCO</a><a href="../affix/" aria-current="page">Affix</a><a href="../sippo/">Sippo</a><a href="../flaskle/">Flaskle</a></nav><div class="lang" role="group" aria-label="Language" data-al-en="Language" data-al-pl="Język"><button type="button" data-set="en" aria-pressed="true">EN</button><button type="button" data-set="pl" aria-pressed="false">PL</button></div></header>
 <main id="main">
 
 <section class="gp-hero app-hero">
-  <div class="gp-card">
-    <h1 class="app-h1">Affix</h1>
+  <div class="glass glow gp-card reveal">
+    <p class="label">// OPEN SOURCE · <span data-l="en">BETA · FREE · GPL-3.0</span><span data-l="pl">BETA · DARMOWE · GPL-3.0</span></p>
+    <h1 class="app-h1"><em>Affix.</em></h1>
     <p class="lead"><span data-l="en">Pick the cores for a program once. Affix remembers and applies it every time the program starts, from one small file in your tray.</span><span data-l="pl">Raz wybierz rdzenie dla programu. Affix to zapamięta i ustawi przy każdym jego uruchomieniu, jako jeden mały plik w zasobniku.</span></p>
-    <ul class="chips" aria-label="Details" data-al-en="Details" data-al-pl="Szczegóły"><li><span data-gh="Affix version">0.2.0-beta.1</span></li><li>Windows 10/11 x64</li><li>EN · PL</li><li><span data-l="en">one .exe · under 1 MB</span><span data-l="pl">jeden .exe · poniżej 1 MB</span></li><li><span data-l="en">1.4 MB RAM in the tray*</span><span data-l="pl">1,4 MB RAM w zasobniku*</span></li></ul>
+    <ul class="chips" aria-label="Details" data-al-en="Details" data-al-pl="Szczegóły"><li>v<span data-gh="Affix version">0.2.0-beta.1</span></li><li>Windows 10/11 x64</li><li>EN · PL</li><li><span data-l="en">one .exe · under 1 MB</span><span data-l="pl">jeden .exe · poniżej 1 MB</span></li><li><span data-l="en">1.4 MB RAM in the tray*</span><span data-l="pl">1,4 MB RAM w zasobniku*</span></li></ul>
     <div class="buttons"><a class="btn" data-gh-href="Affix download" href="https://github.com/9Erza/Affix/releases/download/v0.2.0-beta.1/Affix.exe" rel="noopener"><span data-l="en">Download</span><span data-l="pl">Pobierz</span> Affix.exe</a><a class="btn ghost-link" href="https://github.com/9Erza/Affix" rel="noopener"><span data-l="en">Source on GitHub</span><span data-l="pl">Kod na GitHubie</span></a></div>
   </div>
-  <div class="app-right">
+  <div class="app-right reveal">
     <button type="button" class="frame" aria-label="Enlarge screenshot" data-al-en="Enlarge screenshot" data-al-pl="Powiększ zrzut ekranu"><img data-l="en" src="shots/settings-en-dark.webp" width="738" height="452" fetchpriority="high" decoding="async" alt="Affix window: the list of rules and the processors of the selected program"><img data-l="pl" src="shots/settings-pl-dark.webp" width="738" height="452" fetchpriority="high" decoding="async" alt="Okno Affix: lista reguł i procesory wybranego programu"></button>
   </div>
 </section>
 
 <section class="section" aria-labelledby="tour-h">
-  <h2 id="tour-h" class="h-sm"><span data-l="en">One job, done properly</span><span data-l="pl">Jedno zadanie, porządnie</span></h2>
-  <p class="lead"><span data-l="en">Task Manager forgets your core selection when a program closes. Affix does not. Click a screenshot to enlarge it.</span><span data-l="pl">Menedżer zadań zapomina wybór rdzeni po zamknięciu programu. Affix nie. Kliknij zrzut, aby go powiększyć.</span></p>
+  <p class="label reveal">01 · <span data-l="en">A LOOK INSIDE</span><span data-l="pl">ZAJRZYJ DO ŚRODKA</span></p>
+  <h2 id="tour-h" class="h-sm reveal"><span data-l="en">One job,<br><em>done properly.</em></span><span data-l="pl">Jedno zadanie,<br><em>porządnie.</em></span></h2>
+  <p class="lead reveal"><span data-l="en">Task Manager forgets your core selection when a program closes. Affix does not. Click a screenshot to enlarge it.</span><span data-l="pl">Menedżer zadań zapomina wybór rdzeni po zamknięciu programu. Affix nie. Kliknij zrzut, aby go powiększyć.</span></p>
   <div class="tour">
     <article class="tour-row">
-      <div class="tour-shot"><button type="button" class="frame" aria-label="Enlarge screenshot" data-al-en="Enlarge screenshot" data-al-pl="Powiększ zrzut ekranu"><img data-l="en" src="shots/settings-en-dark.webp" width="738" height="452" loading="lazy" decoding="async" alt="Rules list and the status of a running program"><img data-l="pl" src="shots/settings-pl-dark.webp" width="738" height="452" loading="lazy" decoding="async" alt="Lista reguł i status działającego programu"></button></div>
-      <div>
+      <div class="tour-shot reveal"><button type="button" class="frame" aria-label="Enlarge screenshot" data-al-en="Enlarge screenshot" data-al-pl="Powiększ zrzut ekranu"><img data-l="en" src="shots/settings-en-dark.webp" width="738" height="452" loading="lazy" decoding="async" alt="Rules list and the status of a running program"><img data-l="pl" src="shots/settings-pl-dark.webp" width="738" height="452" loading="lazy" decoding="async" alt="Lista reguł i status działającego programu"></button></div>
+      <div class="reveal">
+        <p class="label">// <span data-l="en">RULES</span><span data-l="pl">REGUŁY</span></p>
         <h3><span data-l="en">Set it once</span><span data-l="pl">Ustaw raz</span></h3>
         <p><span data-l="en">One rule per program, by file name or bound to an exact path. Programs are checked every 3 seconds.</span><span data-l="pl">Jedna reguła na program, po nazwie pliku albo przypięta do konkretnej ścieżki. Programy są sprawdzane co 3 sekundy.</span></p>
         <ul class="ticks">
@@ -55,8 +54,9 @@
       </div>
     </article>
     <article class="tour-row">
-      <div class="tour-shot"><button type="button" class="frame" aria-label="Enlarge screenshot" data-al-en="Enlarge screenshot" data-al-pl="Powiększ zrzut ekranu"><img data-l="en" src="shots/settings-en-light.webp" width="738" height="452" loading="lazy" decoding="async" alt="Processor selection in the light theme"><img data-l="pl" src="shots/settings-pl-light.webp" width="738" height="452" loading="lazy" decoding="async" alt="Wybór procesorów w jasnym motywie"></button></div>
-      <div>
+      <div class="tour-shot reveal"><button type="button" class="frame" aria-label="Enlarge screenshot" data-al-en="Enlarge screenshot" data-al-pl="Powiększ zrzut ekranu"><img data-l="en" src="shots/settings-en-light.webp" width="738" height="452" loading="lazy" decoding="async" alt="Processor selection in the light theme"><img data-l="pl" src="shots/settings-pl-light.webp" width="738" height="452" loading="lazy" decoding="async" alt="Wybór procesorów w jasnym motywie"></button></div>
+      <div class="reveal">
+        <p class="label">// <span data-l="en">YOUR PROCESSOR</span><span data-l="pl">TWÓJ PROCESOR</span></p>
         <h3><span data-l="en">Only what your CPU has</span><span data-l="pl">Tylko to, co ma Twój procesor</span></h3>
         <p><span data-l="en">Cores are drawn with their threads and follow your processor: L3 groups with 3D V-Cache marked, and switches that affect only that program.</span><span data-l="pl">Rdzenie z wątkami odpowiadają Twojemu procesorowi: grupy L3 z oznaczeniem 3D V-Cache oraz przełączniki działające tylko na ten program.</span></p>
         <ul class="ticks">
@@ -67,8 +67,9 @@
       </div>
     </article>
       <article class="tour-row">
-      <div class="tour-shot"><button type="button" class="frame" aria-label="Enlarge screenshot" data-al-en="Enlarge screenshot" data-al-pl="Powiększ zrzut ekranu"><img data-l="en" src="shots/preferences-en-dark.webp" width="738" height="452" loading="lazy" decoding="async" alt="Affix settings: language, theme and autostart"><img data-l="pl" src="shots/preferences-pl-dark.webp" width="738" height="452" loading="lazy" decoding="async" alt="Ustawienia Affix: język, motyw i autostart"></button></div>
-      <div>
+      <div class="tour-shot reveal"><button type="button" class="frame" aria-label="Enlarge screenshot" data-al-en="Enlarge screenshot" data-al-pl="Powiększ zrzut ekranu"><img data-l="en" src="shots/preferences-en-dark.webp" width="738" height="452" loading="lazy" decoding="async" alt="Affix settings: language, theme and autostart"><img data-l="pl" src="shots/preferences-pl-dark.webp" width="738" height="452" loading="lazy" decoding="async" alt="Ustawienia Affix: język, motyw i autostart"></button></div>
+      <div class="reveal">
+        <p class="label">// <span data-l="en">LIGHT</span><span data-l="pl">LEKKOŚĆ</span></p>
         <h3><span data-l="en">Stays out of the way</span><span data-l="pl">Nie przeszkadza</span></h3>
         <p><span data-l="en">Native Win32 written in Rust: no runtime to install, no service, no driver. The window exists only while it is open.</span><span data-l="pl">Natywne Win32 napisane w Ruście: bez środowiska do instalowania, usługi i sterownika. Okno istnieje tylko, gdy jest otwarte.</span></p>
         <ul class="ticks">
@@ -83,27 +84,27 @@
 </section>
 
 <section class="section" aria-labelledby="honest-h">
-  <h2 id="honest-h" class="h-sm"><span data-l="en">Honest details</span><span data-l="pl">Uczciwie, bez ściemy</span></h2>
-  <ul class="feats notes"><li class="feat"><h3><span data-l="en">No network by default</span><span data-l="pl">Domyślnie bez sieci</span></h3><p><span data-l="en">Affix goes online only if you turn on the update check or click the check button. No telemetry, no account.</span><span data-l="pl">Affix łączy się z siecią tylko, gdy włączysz sprawdzanie aktualizacji albo klikniesz przycisk. Bez telemetrii i konta.</span></p></li><li class="feat"><h3><span data-l="en">Non-invasive</span><span data-l="pl">Nieinwazyjnie</span></h3><p><span data-l="en">No driver, service, memory reading or injection. Anti-cheat compatibility is not guaranteed; use with online games at your own risk.</span><span data-l="pl">Bez sterownika, usługi, czytania pamięci i wstrzykiwania. Zgodność z anty-cheatem nie jest gwarantowana; z grami online używasz na własne ryzyko.</span></p></li><li class="feat"><h3><span data-l="en">No promises on speed</span><span data-l="pl">Bez obietnic wydajności</span></h3><p><span data-l="en">Gains depend on the game and the processor. Measure your own before and after.</span><span data-l="pl">Zysk zależy od gry i procesora. Zmierz u siebie przed i po.</span></p></li><li class="feat"><h3><span data-l="en">This is a beta</span><span data-l="pl">To wersja beta</span></h3><p><span data-l="en">Tried on one processor so far (AMD Ryzen 7 7800X3D). Windows 10 and the administrator autostart are not fully tested.</span><span data-l="pl">Na razie sprawdzony na jednym procesorze (AMD Ryzen 7 7800X3D). Windows 10 i autostart jako administrator nie są w pełni przetestowane.</span></p></li></ul>
+  <p class="label reveal">02 · <span data-l="en">GOOD TO KNOW</span><span data-l="pl">WARTO WIEDZIEĆ</span></p>
+  <h2 id="honest-h" class="h-sm reveal"><span data-l="en">Honest<br><em>details.</em></span><span data-l="pl">Uczciwie,<br><em>bez ściemy.</em></span></h2>
+  <ul class="feats notes"><li class="glass glow feat reveal"><h3><span data-l="en">No network by default</span><span data-l="pl">Domyślnie bez sieci</span></h3><p><span data-l="en">Affix goes online only if you turn on the update check or click the check button. No telemetry, no account.</span><span data-l="pl">Affix łączy się z siecią tylko, gdy włączysz sprawdzanie aktualizacji albo klikniesz przycisk. Bez telemetrii i konta.</span></p></li><li class="glass glow feat reveal"><h3><span data-l="en">Non-invasive</span><span data-l="pl">Nieinwazyjnie</span></h3><p><span data-l="en">No driver, service, memory reading or injection. Anti-cheat compatibility is not guaranteed; use with online games at your own risk.</span><span data-l="pl">Bez sterownika, usługi, czytania pamięci i wstrzykiwania. Zgodność z anty-cheatem nie jest gwarantowana; z grami online używasz na własne ryzyko.</span></p></li><li class="glass glow feat reveal"><h3><span data-l="en">No promises on speed</span><span data-l="pl">Bez obietnic wydajności</span></h3><p><span data-l="en">Gains depend on the game and the processor. Measure your own before and after.</span><span data-l="pl">Zysk zależy od gry i procesora. Zmierz u siebie przed i po.</span></p></li><li class="glass glow feat reveal"><h3><span data-l="en">This is a beta</span><span data-l="pl">To wersja beta</span></h3><p><span data-l="en">Tried on one processor so far (AMD Ryzen 7 7800X3D). Windows 10 and the administrator autostart are not fully tested.</span><span data-l="pl">Na razie sprawdzony na jednym procesorze (AMD Ryzen 7 7800X3D). Windows 10 i autostart jako administrator nie są w pełni przetestowane.</span></p></li></ul>
 </section>
 
 <section class="section" aria-labelledby="inst-h">
-  <h2 id="inst-h" class="h-sm"><span data-l="en">Get started</span><span data-l="pl">Jak zacząć</span></h2>
-  <ol class="steps instsel"><li><b>1</b><span><span data-l="en">Download <b data-gh="Affix file">Affix.exe</b>. Optionally compare its SHA-256 (version <span data-gh="Affix version">0.2.0-beta.1</span>):<code class="sha" data-gh="Affix sha">fa53dc936d4936d1502ee111e01bc67fa4962e93f58c805926948f3125b7f19d</code></span><span data-l="pl">Pobierz <b data-gh="Affix file">Affix.exe</b>. Opcjonalnie porównaj SHA-256 (wersja <span data-gh="Affix version">0.2.0-beta.1</span>):<code class="sha" data-gh="Affix sha">fa53dc936d4936d1502ee111e01bc67fa4962e93f58c805926948f3125b7f19d</code></span></span></li><li><b>2</b><span><span data-l="en">Run it. There is nothing to install: the icon appears in the tray. The file is not code-signed yet, so SmartScreen may warn.</span><span data-l="pl">Uruchom. Nic się nie instaluje: ikona pojawi się w zasobniku. Plik nie jest jeszcze podpisany, więc SmartScreen może ostrzec.</span></span></li><li><b>3</b><span><span data-l="en">Open the settings from the tray, add a running program and pick its processors.</span><span data-l="pl">Otwórz ustawienia z zasobnika, dodaj działający program i wybierz procesory.</span></span></li></ol>
-  <p class="buttons"><a class="btn" data-gh-href="Affix notes" href="https://github.com/9Erza/Affix/releases/tag/v0.2.0-beta.1" rel="noopener"><span data-l="en">Release notes</span><span data-l="pl">Informacje o wydaniu</span></a><a class="btn ghost-link" href="https://github.com/9Erza/Affix/issues/new?template=cpu-topology.yml" rel="noopener"><span data-l="en">Send your processor layout</span><span data-l="pl">Wyślij układ swojego procesora</span></a><a class="btn ghost-link" href="https://github.com/9Erza/Affix/issues" rel="noopener"><span data-l="en">Report an issue</span><span data-l="pl">Zgłoś problem</span></a></p>
+  <p class="label reveal">03 · <span data-l="en">INSTALL &amp; SOURCE</span><span data-l="pl">INSTALACJA I KOD</span></p>
+  <h2 id="inst-h" class="h-sm reveal"><span data-l="en">Get<br><em>started.</em></span><span data-l="pl">Jak<br><em>zacząć.</em></span></h2>
+  <ol class="steps instsel"><li class="reveal"><b>01</b><span><span data-l="en">Download <b data-gh="Affix file">Affix.exe</b>. Optionally compare its SHA-256 (version <span data-gh="Affix version">0.2.0-beta.1</span>):<code class="sha" data-gh="Affix sha">fa53dc936d4936d1502ee111e01bc67fa4962e93f58c805926948f3125b7f19d</code></span><span data-l="pl">Pobierz <b data-gh="Affix file">Affix.exe</b>. Opcjonalnie porównaj SHA-256 (wersja <span data-gh="Affix version">0.2.0-beta.1</span>):<code class="sha" data-gh="Affix sha">fa53dc936d4936d1502ee111e01bc67fa4962e93f58c805926948f3125b7f19d</code></span></span></li><li class="reveal"><b>02</b><span><span data-l="en">Run it. There is nothing to install: the icon appears in the tray. The file is not code-signed yet, so SmartScreen may warn.</span><span data-l="pl">Uruchom. Nic się nie instaluje: ikona pojawi się w zasobniku. Plik nie jest jeszcze podpisany, więc SmartScreen może ostrzec.</span></span></li><li class="reveal"><b>03</b><span><span data-l="en">Open the settings from the tray, add a running program and pick its processors.</span><span data-l="pl">Otwórz ustawienia z zasobnika, dodaj działający program i wybierz procesory.</span></span></li></ol>
+  <p class="buttons reveal"><a class="btn" data-gh-href="Affix notes" href="https://github.com/9Erza/Affix/releases/tag/v0.2.0-beta.1" rel="noopener"><span data-l="en">Release notes</span><span data-l="pl">Informacje o wydaniu</span></a><a class="btn ghost-link" href="https://github.com/9Erza/Affix/issues/new?template=cpu-topology.yml" rel="noopener"><span data-l="en">Send your processor layout</span><span data-l="pl">Wyślij układ swojego procesora</span></a><a class="btn ghost-link" href="https://github.com/9Erza/Affix/issues" rel="noopener"><span data-l="en">Report an issue</span><span data-l="pl">Zgłoś problem</span></a></p>
 </section>
 
 <section class="section contact" aria-labelledby="sup-h">
-  <h2 id="sup-h" class="h-sm"><span data-l="en">Like it? Buy me a coffee</span><span data-l="pl">Podoba się? Postaw mi kawę</span></h2>
-  <p class="lead"><span data-l="en">Affix is a free hobby project made by one person. A coffee or a GitHub star helps. Entirely voluntary.</span><span data-l="pl">Affix to darmowy, hobbystyczny projekt jednej osoby. Kawa albo gwiazdka na GitHubie pomaga. Całkowicie dobrowolnie.</span></p>
-  <p class="buttons"><a class="btn" href="https://buymeacoffee.com/9erza" rel="noopener">Buy Me a Coffee</a><a class="btn ghost-link" href="../pco/"><span data-l="en">See also: Process Core Optimizer</span><span data-l="pl">Zobacz też: Process Core Optimizer</span></a></p>
+  <p class="label reveal">04 · <span data-l="en">SUPPORT</span><span data-l="pl">WSPARCIE</span></p>
+  <h2 id="sup-h" class="h-sm reveal"><span data-l="en">Like it?<br><em>Buy me a coffee.</em></span><span data-l="pl">Podoba się?<br><em>Postaw mi kawę.</em></span></h2>
+  <p class="lead reveal"><span data-l="en">Affix is a free hobby project made by one person. A coffee or a GitHub star helps. Entirely voluntary.</span><span data-l="pl">Affix to darmowy, hobbystyczny projekt jednej osoby. Kawa albo gwiazdka na GitHubie pomaga. Całkowicie dobrowolnie.</span></p>
+  <p class="buttons reveal"><a class="btn" href="https://buymeacoffee.com/9erza" rel="noopener">☕ Buy Me a Coffee</a><a class="btn ghost-link" href="../pco/"><span data-l="en">See also: Process Core Optimizer</span><span data-l="pl">Zobacz też: Process Core Optimizer</span> <span aria-hidden="true">→</span></a></p>
 </section>
 
 </main>
-<footer class="foot">
-  <p class="brand"><svg class="mark" viewBox="0 0 24 32" width="24" height="32" aria-hidden="true"><path d="M8 2h8v6l4 4v14a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V12l4-4z" fill="#0d4650"/><path d="M4 14h16v5H4z" fill="#ffc93c"/><path d="M4 19h16v5H4z" fill="#ff6b3d"/><path d="M4 24h16v2a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#a78bff"/><path d="M8 2h8v6l4 4v14a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V12l4-4z" fill="none" stroke="#eef6f4" stroke-width="2"/></svg>Erza Studio</p>
-  <nav aria-label="Footer" data-al-en="Footer" data-al-pl="Stopka"><a href="../flaskle/">Flaskle</a><a href="../sippo/">Sippo</a><a href="../playtape/">PlayTape</a><a href="../framehub/">FrameHub</a><a href="../pco/">PCO</a><a href="../affix/">Affix</a><a href="../#releases"><span data-l="en">Releases</span><span data-l="pl">Wydania</span></a><a href="https://github.com/9Erza" rel="noopener">GitHub</a><a href="https://buymeacoffee.com/9erza" rel="noopener"><span data-l="en">Buy me a coffee</span><span data-l="pl">Postaw mi kawę</span></a><a href="../flaskle/privacy/"><span data-l="en">Flaskle privacy policy</span><span data-l="pl">Prywatność Flaskle</span></a><a href="mailto:contact@erza.studio">contact@erza.studio</a></nav>
-</footer>
+<footer class="foot"><p class="brand-s">ERZA STUDIO</p><nav aria-label="Footer" data-al-en="Footer" data-al-pl="Stopka"><a href="../">Studio</a><a href="../playtape/">PlayTape</a><a href="../framehub/">FrameHub</a><a href="../pco/">PCO</a><a href="../affix/" aria-current="page">Affix</a><a href="../sippo/">Sippo</a><a href="../flaskle/">Flaskle</a><a href="../#releases"><span data-l="en">Releases</span><span data-l="pl">Wydania</span></a><a href="https://github.com/9Erza" rel="noopener">GitHub</a><a href="../flaskle/privacy/"><span data-l="en">Flaskle privacy policy</span><span data-l="pl">Prywatność Flaskle</span></a><a href="mailto:contact@erza.studio">contact@erza.studio</a></nav><p class="muted">© Erza Studio</p></footer>
 <script src="../studio.js" defer></script>
 </body>
 </html>
