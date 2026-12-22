@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#12100e">
+<meta name="theme-color" content="#07323a">
 <title data-pl="Process Core Optimizer · Erza Studio">Process Core Optimizer · Erza Studio</title>
 <meta name="description" content="Process Core Optimizer (PCO) 2.1: a free, open-source (MIT) Windows tool for CPU affinity, CPU Sets, process priorities, automatic profiles and smart rules.">
 <link rel="canonical" href="https://erza.studio/pco/">
@@ -12,46 +12,46 @@
 <link rel="stylesheet" href="../studio.css">
 <script>document.documentElement.classList.add("js")</script>
 </head>
-<body class="sub">
+<body class="sub" data-app="pco">
 <a class="skip" href="#main"><span data-l="en">Skip to content</span><span data-l="pl">Przejdź do treści</span></a>
-<header class="top"><a class="brand" href="../" aria-label="Erza Studio"><span class="dot" aria-hidden="true"></span>ERZA STUDIO</a><nav aria-label="Main" data-al-en="Main" data-al-pl="Główna"><a href="../">Studio</a><a href="../flaskle/">Flaskle</a><a href="../sippo/">Sippo</a><a href="../framehub/">FrameHub</a><a href="../pco/" aria-current="page">PCO</a><a href="../affix/">Affix</a></nav><div class="lang" role="group" aria-label="Language" data-al-en="Language" data-al-pl="Język"><button type="button" data-set="en" aria-pressed="true">EN</button><button type="button" data-set="pl" aria-pressed="false">PL</button></div></header>
+<header class="top">
+  <a class="brand" href="../" aria-label="Erza Studio"><svg class="mark" viewBox="0 0 24 32" width="24" height="32" aria-hidden="true"><path d="M8 2h8v6l4 4v14a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V12l4-4z" fill="#0d4650"/><path d="M4 14h16v5H4z" fill="#ffc93c"/><path d="M4 19h16v5H4z" fill="#ff6b3d"/><path d="M4 24h16v2a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#a78bff"/><path d="M8 2h8v6l4 4v14a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V12l4-4z" fill="none" stroke="#eef6f4" stroke-width="2"/></svg>Erza Studio</a>
+  <nav aria-label="Projects" data-al-en="Projects" data-al-pl="Projekty"><a href="../flaskle/" data-app="flaskle">Flaskle</a><a href="../sippo/" data-app="sippo">Sippo</a><a href="../playtape/" data-app="playtape">PlayTape</a><a href="../framehub/" data-app="framehub">FrameHub</a><a href="../pco/" data-app="pco" aria-current="page">PCO</a><a href="../affix/" data-app="affix">Affix</a></nav>
+  <div class="lang" role="group" aria-label="Language" data-al-en="Language" data-al-pl="Język"><button type="button" data-set="en" aria-pressed="true" aria-label="English">EN</button><button type="button" data-set="pl" aria-pressed="false" aria-label="Polski">PL</button></div>
+</header>
 <main id="main">
 
 <section class="gp-hero app-hero">
-  <div class="glass glow gp-card reveal">
-    <p class="label">// OPEN SOURCE · <span data-l="en">FREE · MIT LICENSE</span><span data-l="pl">DARMOWE · LICENCJA MIT</span></p>
-    <h1 class="app-h1">Process Core<br><em>Optimizer.</em></h1>
+  <div class="gp-card">
+    <h1 class="app-h1">Process Core Optimizer</h1>
     <p class="lead"><span data-l="en">Decide which Windows process runs on which CPU cores, at what priority and when. Every change is explicit, reversible and logged.</span><span data-l="pl">Zdecyduj, który proces Windows działa na których rdzeniach CPU, z jakim priorytetem i kiedy. Każda zmiana jest jawna, odwracalna i logowana.</span></p>
-    <ul class="chips" aria-label="Details" data-al-en="Details" data-al-pl="Szczegóły"><li>v2.1.1</li><li>Windows 10/11 x64</li><li>EN · PL</li><li>MIT</li></ul>
-    <div class="buttons"><a class="btn" href="https://github.com/9Erza/ProcessCoreOptimizer/releases/download/v2.1.1/ProcessCoreOptimizer_Setup_2.1.1.exe" rel="noopener"><span data-l="en">Download</span><span data-l="pl">Pobierz</span> v2.1.1</a><a class="btn ghost-link" href="https://github.com/9Erza/ProcessCoreOptimizer" rel="noopener"><span data-l="en">Source on GitHub</span><span data-l="pl">Kod na GitHubie</span></a></div>
+    <ul class="chips" aria-label="Details" data-al-en="Details" data-al-pl="Szczegóły"><li><span data-gh="ProcessCoreOptimizer version">2.1.1</span></li><li>Windows 10/11 x64</li><li>EN · PL</li><li>MIT</li></ul>
+    <div class="buttons"><a class="btn" data-gh-href="ProcessCoreOptimizer download" href="https://github.com/9Erza/ProcessCoreOptimizer/releases/download/v2.1.1/ProcessCoreOptimizer_Setup_2.1.1.exe" rel="noopener"><span data-l="en">Download</span><span data-l="pl">Pobierz</span> <span data-gh="ProcessCoreOptimizer version">2.1.1</span></a><a class="btn ghost-link" href="https://github.com/9Erza/ProcessCoreOptimizer" rel="noopener"><span data-l="en">Source on GitHub</span><span data-l="pl">Kod na GitHubie</span></a></div>
   </div>
-  <div class="app-right reveal">
+  <div class="app-right">
     <button type="button" class="frame" aria-label="Enlarge screenshot" data-al-en="Enlarge screenshot" data-al-pl="Powiększ zrzut ekranu"><img data-l="en" src="shots/processes-en.webp" width="1280" height="800" decoding="async" fetchpriority="high" alt="System processes view with the core picker and process details"><img data-l="pl" src="shots/processes-pl.webp" width="1280" height="800" decoding="async" alt="Widok procesów systemowych z wyborem rdzeni i szczegółami procesu"></button>
   </div>
 </section>
 
 <section class="section" aria-labelledby="new-h">
-  <p class="label reveal">01 · <span data-l="en">NEW IN 2.1</span><span data-l="pl">NOWOŚCI W 2.1</span></p>
-  <h2 id="new-h" class="h-sm reveal"><span data-l="en">Redesigned,<br><em>faster, fixed.</em></span><span data-l="pl">Nowy wygląd,<br><em>szybciej, stabilniej.</em></span></h2>
+  <h2 id="new-h" class="h-sm"><span data-l="en">New in 2.1: redesigned, faster, fixed</span><span data-l="pl">Nowości w 2.1: nowy wygląd, szybciej, stabilniej</span></h2>
   <ul class="news">
-    <li class="reveal"><b><span data-l="en">Interface 2.1</span><span data-l="pl">Interfejs 2.1</span></b><span><span data-l="en">A minimal dark design with an icon sidebar, cards, toggles and filter chips across every view.</span><span data-l="pl">Minimalistyczny ciemny wygląd: boczna nawigacja z ikonami, karty, przełączniki i filtry we wszystkich widokach.</span></span></li>
-    <li class="reveal"><b><span data-l="en">Native Windows 11 window</span><span data-l="pl">Natywne okno Windows 11</span></b><span><span data-l="en">Rounded corners, Snap Layouts, a dark frame and GPU composition instead of software rendering.</span><span data-l="pl">Zaokrąglone rogi, Snap Layouts, ciemna ramka i renderowanie przez GPU zamiast programowego.</span></span></li>
-    <li class="reveal"><b><span data-l="en">Reliable autostart</span><span data-l="pl">Niezawodny autostart</span></b><span><span data-l="en">Registered with Windows, repaired on launch, un-blocked when disabled in Task Manager, with a Repair button.</span><span data-l="pl">Rejestrowany w Windows, naprawiany przy starcie, odblokowywany po wyłączeniu w Menedżerze zadań, z przyciskiem Napraw.</span></span></li>
-    <li class="reveal"><b><span data-l="en">CPU engine fixes</span><span data-l="pl">Poprawki silnika CPU</span></b><span><span data-l="en">Path-bound profiles work with elevated and anti-cheat games, drift is re-applied, manual Apply is no longer reverted.</span><span data-l="pl">Profile ze ścieżką działają z grami jako administrator i z anty-cheatem, rozjazdy są poprawiane, ręczne Zastosuj nie jest cofane.</span></span></li>
+    <li><b><span data-l="en">Interface 2.1</span><span data-l="pl">Interfejs 2.1</span></b><span><span data-l="en">A minimal dark design with an icon sidebar, cards, toggles and filter chips across every view.</span><span data-l="pl">Minimalistyczny ciemny wygląd: boczna nawigacja z ikonami, karty, przełączniki i filtry we wszystkich widokach.</span></span></li>
+    <li><b><span data-l="en">Native Windows 11 window</span><span data-l="pl">Natywne okno Windows 11</span></b><span><span data-l="en">Rounded corners, Snap Layouts, a dark frame and GPU composition instead of software rendering.</span><span data-l="pl">Zaokrąglone rogi, Snap Layouts, ciemna ramka i renderowanie przez GPU zamiast programowego.</span></span></li>
+    <li><b><span data-l="en">Reliable autostart</span><span data-l="pl">Niezawodny autostart</span></b><span><span data-l="en">Registered with Windows, repaired on launch, un-blocked when disabled in Task Manager, with a Repair button.</span><span data-l="pl">Rejestrowany w Windows, naprawiany przy starcie, odblokowywany po wyłączeniu w Menedżerze zadań, z przyciskiem Napraw.</span></span></li>
+    <li><b><span data-l="en">CPU engine fixes</span><span data-l="pl">Poprawki silnika CPU</span></b><span><span data-l="en">Path-bound profiles work with elevated and anti-cheat games, drift is re-applied, manual Apply is no longer reverted.</span><span data-l="pl">Profile ze ścieżką działają z grami jako administrator i z anty-cheatem, rozjazdy są poprawiane, ręczne Zastosuj nie jest cofane.</span></span></li>
   </ul>
-  <p class="cmp-note reveal"><span data-l="en"><b>2.1.1</b> (latest): an Erza Studio link in the app, no more crash when PCO is started twice, and smoother opening from the tray without black areas.</span><span data-l="pl"><b>2.1.1</b> (najnowsza): link do Erza Studio w aplikacji, koniec z awarią przy drugim uruchomieniu PCO i płynniejsze otwieranie z zasobnika bez czarnych obszarów.</span></p>
+  <p class="cmp-note"><span data-l="en"><b>2.1.1</b> added an Erza Studio link in the app, no more crash when PCO is started twice, and smoother opening from the tray without black areas.</span><span data-l="pl"><b>2.1.1</b> dodaje link do Erza Studio w aplikacji, koniec z awarią przy drugim uruchomieniu PCO i płynniejsze otwieranie z zasobnika bez czarnych obszarów.</span></p>
 </section>
 
 <section class="section" aria-labelledby="tour-h">
-  <p class="label reveal">02 · <span data-l="en">A LOOK INSIDE</span><span data-l="pl">ZAJRZYJ DO ŚRODKA</span></p>
-  <h2 id="tour-h" class="reveal"><span data-l="en">What<br><em>it does.</em></span><span data-l="pl">Co<br><em>potrafi.</em></span></h2>
-  <p class="lead reveal"><span data-l="en">A lightweight tool for people who want direct control instead of black-box boosters. Click any screenshot to enlarge it.</span><span data-l="pl">Lekkie narzędzie dla osób, które chcą realnej kontroli zamiast tajemniczych „przyspieszaczy”. Kliknij zrzut, aby go powiększyć.</span></p>
+  <h2 id="tour-h" ><span data-l="en">What it does</span><span data-l="pl">Co potrafi</span></h2>
+  <p class="lead"><span data-l="en">A lightweight tool for people who want direct control instead of black-box boosters. Click any screenshot to enlarge it.</span><span data-l="pl">Lekkie narzędzie dla osób, które chcą realnej kontroli zamiast tajemniczych „przyspieszaczy”. Kliknij zrzut, aby go powiększyć.</span></p>
 
   <div class="tour">
     <article class="tour-row">
-      <div class="tour-shot reveal"><button type="button" class="frame" aria-label="Enlarge screenshot" data-al-en="Enlarge screenshot" data-al-pl="Powiększ zrzut ekranu"><img data-l="en" src="shots/processes-en.webp" width="1280" height="800" loading="lazy" decoding="async" alt="System processes: process list, core picker, priority and CPU mode"><img data-l="pl" src="shots/processes-pl.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Procesy systemowe: lista procesów, wybór rdzeni, priorytet i tryb CPU"></button></div>
-      <div class="reveal">
-        <p class="label">// <span data-l="en">SYSTEM PROCESSES</span><span data-l="pl">PROCESY SYSTEMOWE</span></p>
+      <div class="tour-shot"><button type="button" class="frame" aria-label="Enlarge screenshot" data-al-en="Enlarge screenshot" data-al-pl="Powiększ zrzut ekranu"><img data-l="en" src="shots/processes-en.webp" width="1280" height="800" loading="lazy" decoding="async" alt="System processes: process list, core picker, priority and CPU mode"><img data-l="pl" src="shots/processes-pl.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Procesy systemowe: lista procesów, wybór rdzeni, priorytet i tryb CPU"></button></div>
+      <div>
         <h3><span data-l="en">Pick a process, pick the cores</span><span data-l="pl">Wybierz proces, wybierz rdzenie</span></h3>
         <p><span data-l="en">Find a process, tick the logical processors it may use, choose the priority and apply. PCO shows exactly what it changed.</span><span data-l="pl">Znajdź proces, zaznacz procesory logiczne, których może używać, wybierz priorytet i zastosuj. PCO pokazuje dokładnie, co zmienił.</span></p>
         <ul class="ticks">
@@ -64,9 +64,8 @@
     </article>
 
     <article class="tour-row">
-      <div class="tour-shot reveal"><button type="button" class="frame" aria-label="Enlarge screenshot" data-al-en="Enlarge screenshot" data-al-pl="Powiększ zrzut ekranu"><img data-l="en" src="shots/cpu-en.webp" width="1280" height="800" loading="lazy" decoding="async" alt="CPU and topology: core map with P, E and SMT labels and core presets"><img data-l="pl" src="shots/cpu-pl.webp" width="1280" height="800" loading="lazy" decoding="async" alt="CPU i topologia: mapa rdzeni z oznaczeniami P, E i SMT oraz presety rdzeni"></button></div>
-      <div class="reveal">
-        <p class="label">// <span data-l="en">CPU &amp; TOPOLOGY</span><span data-l="pl">CPU I TOPOLOGIA</span></p>
+      <div class="tour-shot"><button type="button" class="frame" aria-label="Enlarge screenshot" data-al-en="Enlarge screenshot" data-al-pl="Powiększ zrzut ekranu"><img data-l="en" src="shots/cpu-en.webp" width="1280" height="800" loading="lazy" decoding="async" alt="CPU and topology: core map with P, E and SMT labels and core presets"><img data-l="pl" src="shots/cpu-pl.webp" width="1280" height="800" loading="lazy" decoding="async" alt="CPU i topologia: mapa rdzeni z oznaczeniami P, E i SMT oraz presety rdzeni"></button></div>
+      <div>
         <h3><span data-l="en">Know your processor</span><span data-l="pl">Poznaj swój procesor</span></h3>
         <p><span data-l="en">A read-only map of your CPU: physical cores, SMT threads, and performance vs efficiency cores on hybrid chips.</span><span data-l="pl">Podgląd procesora tylko do odczytu: rdzenie fizyczne, wątki SMT oraz rdzenie wydajnościowe i energooszczędne w procesorach hybrydowych.</span></p>
         <ul class="ticks">
@@ -78,9 +77,8 @@
     </article>
 
     <article class="tour-row">
-      <div class="tour-shot reveal"><button type="button" class="frame" aria-label="Enlarge screenshot" data-al-en="Enlarge screenshot" data-al-pl="Powiększ zrzut ekranu"><img data-l="en" src="shots/profiles-en.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Saved profiles: per-process settings applied automatically by the watcher"><img data-l="pl" src="shots/profiles-pl.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Zapisane profile: ustawienia procesów stosowane automatycznie przez watcher"></button></div>
-      <div class="reveal">
-        <p class="label">// <span data-l="en">SAVED PROFILES</span><span data-l="pl">ZAPISANE PROFILE</span></p>
+      <div class="tour-shot"><button type="button" class="frame" aria-label="Enlarge screenshot" data-al-en="Enlarge screenshot" data-al-pl="Powiększ zrzut ekranu"><img data-l="en" src="shots/profiles-en.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Saved profiles: per-process settings applied automatically by the watcher"><img data-l="pl" src="shots/profiles-pl.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Zapisane profile: ustawienia procesów stosowane automatycznie przez watcher"></button></div>
+      <div>
         <h3><span data-l="en">Set it once, keep it</span><span data-l="pl">Ustaw raz, działa zawsze</span></h3>
         <p><span data-l="en">Save cores, CPU mode and priority as a profile. A lightweight watcher applies enabled profiles whenever the process starts.</span><span data-l="pl">Zapisz rdzenie, tryb CPU i priorytet jako profil. Lekki watcher w tle stosuje włączone profile za każdym razem, gdy proces startuje.</span></p>
         <ul class="ticks">
@@ -92,9 +90,8 @@
     </article>
 
     <article class="tour-row">
-      <div class="tour-shot reveal"><button type="button" class="frame" aria-label="Enlarge screenshot" data-al-en="Enlarge screenshot" data-al-pl="Powiększ zrzut ekranu"><img data-l="en" src="shots/rules-en.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Smart rules: create a rule that applies a profile on process start or focus"><img data-l="pl" src="shots/rules-pl.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Smart Rules: zastosuj profil, gdy proces startuje lub trafia na pierwszy plan"></button></div>
-      <div class="reveal">
-        <p class="label">// SMART RULES</p>
+      <div class="tour-shot"><button type="button" class="frame" aria-label="Enlarge screenshot" data-al-en="Enlarge screenshot" data-al-pl="Powiększ zrzut ekranu"><img data-l="en" src="shots/rules-en.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Smart rules: create a rule that applies a profile on process start or focus"><img data-l="pl" src="shots/rules-pl.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Smart Rules: zastosuj profil, gdy proces startuje lub trafia na pierwszy plan"></button></div>
+      <div>
         <h3><span data-l="en">React to what you do</span><span data-l="pl">Reaguje na to, co robisz</span></h3>
         <p><span data-l="en">Rules apply a profile when a process starts or when its window comes to the foreground.</span><span data-l="pl">Reguły stosują profil, gdy proces startuje albo gdy jego okno trafia na pierwszy plan.</span></p>
         <ul class="ticks">
@@ -105,9 +102,8 @@
     </article>
 
     <article class="tour-row">
-      <div class="tour-shot reveal"><button type="button" class="frame" aria-label="Enlarge screenshot" data-al-en="Enlarge screenshot" data-al-pl="Powiększ zrzut ekranu"><img data-l="en" src="shots/hardware-en.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Hardware monitor: live CPU, GPU and RAM sensors"><img data-l="pl" src="shots/hardware-pl.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Monitor sprzętu: czujniki CPU, GPU i RAM na żywo"></button></div>
-      <div class="reveal">
-        <p class="label">// <span data-l="en">HARDWARE MONITOR</span><span data-l="pl">MONITOR SPRZĘTU</span></p>
+      <div class="tour-shot"><button type="button" class="frame" aria-label="Enlarge screenshot" data-al-en="Enlarge screenshot" data-al-pl="Powiększ zrzut ekranu"><img data-l="en" src="shots/hardware-en.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Hardware monitor: live CPU, GPU and RAM sensors"><img data-l="pl" src="shots/hardware-pl.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Monitor sprzętu: czujniki CPU, GPU i RAM na żywo"></button></div>
+      <div>
         <h3><span data-l="en">Live sensors, only if you want them</span><span data-l="pl">Czujniki na żywo, tylko gdy chcesz</span></h3>
         <p><span data-l="en">CPU, GPU and RAM usage and temperatures. Off by default to save resources; one switch turns it on.</span><span data-l="pl">Użycie i temperatury CPU, GPU oraz RAM. Domyślnie wyłączone, aby oszczędzać zasoby; włączasz jednym przełącznikiem.</span></p>
         <ul class="ticks">
@@ -118,9 +114,8 @@
     </article>
 
     <article class="tour-row">
-      <div class="tour-shot reveal"><button type="button" class="frame" aria-label="Enlarge screenshot" data-al-en="Enlarge screenshot" data-al-pl="Powiększ zrzut ekranu"><img data-l="en" src="shots/diagnostics-en.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Diagnostics: watcher status, profile conflicts, recent operations and the activity log"><img data-l="pl" src="shots/diagnostics-pl.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Diagnostyka: status watchera, konflikty profili, ostatnie operacje i log aktywności"></button></div>
-      <div class="reveal">
-        <p class="label">// <span data-l="en">DIAGNOSTICS</span><span data-l="pl">DIAGNOSTYKA</span></p>
+      <div class="tour-shot"><button type="button" class="frame" aria-label="Enlarge screenshot" data-al-en="Enlarge screenshot" data-al-pl="Powiększ zrzut ekranu"><img data-l="en" src="shots/diagnostics-en.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Diagnostics: watcher status, profile conflicts, recent operations and the activity log"><img data-l="pl" src="shots/diagnostics-pl.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Diagnostyka: status watchera, konflikty profili, ostatnie operacje i log aktywności"></button></div>
+      <div>
         <h3><span data-l="en">Nothing happens in secret</span><span data-l="pl">Nic nie dzieje się po cichu</span></h3>
         <p><span data-l="en">See the watcher status, profile conflicts, every recent operation and the full activity log in one place.</span><span data-l="pl">Status watchera, konflikty profili, każda ostatnia operacja i pełny log aktywności w jednym miejscu.</span></p>
         <ul class="ticks">
@@ -131,9 +126,8 @@
     </article>
 
     <article class="tour-row">
-      <div class="tour-shot reveal"><button type="button" class="frame" aria-label="Enlarge screenshot" data-al-en="Enlarge screenshot" data-al-pl="Powiększ zrzut ekranu"><img data-l="en" src="shots/settings-en.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Settings: language, tray behaviour, startup, updates and app data"><img data-l="pl" src="shots/settings-pl.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Ustawienia: język, zasobnik, uruchamianie, aktualizacje i dane aplikacji"></button></div>
-      <div class="reveal">
-        <p class="label">// <span data-l="en">SETTINGS</span><span data-l="pl">USTAWIENIA</span></p>
+      <div class="tour-shot"><button type="button" class="frame" aria-label="Enlarge screenshot" data-al-en="Enlarge screenshot" data-al-pl="Powiększ zrzut ekranu"><img data-l="en" src="shots/settings-en.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Settings: language, tray behaviour, startup, updates and app data"><img data-l="pl" src="shots/settings-pl.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Ustawienia: język, zasobnik, uruchamianie, aktualizacje i dane aplikacji"></button></div>
+      <div>
         <h3><span data-l="en">Starts with Windows, quietly</span><span data-l="pl">Startuje z Windows, po cichu</span></h3>
         <p><span data-l="en">Start with Windows, minimized to the tray, optionally elevated so profiles also reach admin-level processes.</span><span data-l="pl">Uruchamianie z Windows, zminimalizowane do zasobnika, opcjonalnie z uprawnieniami administratora, aby profile działały też na procesach podniesionych.</span></p>
         <ul class="ticks">
@@ -147,45 +141,44 @@
 </section>
 
 <section class="section" aria-labelledby="cmp-h">
-  <p class="label reveal">03 · AFFINITY VS CPU SETS</p>
-  <h2 id="cmp-h" class="h-sm reveal"><span data-l="en">Two modes,<br><em>not synonyms.</em></span><span data-l="pl">Dwa tryby,<br><em>nie synonimy.</em></span></h2>
+  <h2 id="cmp-h" class="h-sm"><span data-l="en">Two modes, not synonyms</span><span data-l="pl">Dwa tryby, nie synonimy</span></h2>
   <div class="cmp">
-    <div class="glass glow reveal"><h3>Affinity</h3><dl>
+    <div><h3>Affinity</h3><dl>
       <div><dt><span data-l="en">How</span><span data-l="pl">Jak</span></dt><dd><span data-l="en">A hard binding: the process may run only on the selected logical processors.</span><span data-l="pl">Twarde przypięcie: proces może działać tylko na wybranych procesorach logicznych.</span></dd></div>
       <div><dt><span data-l="en">Good for</span><span data-l="pl">Do czego</span></dt><dd><span data-l="en">Strict isolation and repeatable pinning tests.</span><span data-l="pl">Ścisła izolacja i powtarzalne testy przypięcia.</span></dd></div>
       <div><dt><span data-l="en">Watch out</span><span data-l="pl">Uwaga</span></dt><dd><span data-l="en">Pinning too narrowly can lower throughput.</span><span data-l="pl">Zbyt wąskie przypięcie może obniżyć wydajność.</span></dd></div>
     </dl></div>
-    <div class="glass glow reveal"><h3>CPU Sets</h3><dl>
+    <div><h3>CPU Sets</h3><dl>
       <div><dt><span data-l="en">How</span><span data-l="pl">Jak</span></dt><dd><span data-l="en">A scheduling preference: Windows prefers the selected processors but may schedule elsewhere under load.</span><span data-l="pl">Preferencja planisty: Windows woli wybrane procesory, ale pod obciążeniem może użyć innych.</span></dd></div>
       <div><dt><span data-l="en">Good for</span><span data-l="pl">Do czego</span></dt><dd><span data-l="en">Everyday steering on hybrid CPUs, friendlier to the Windows scheduler.</span><span data-l="pl">Codzienne kierowanie na procesorach hybrydowych, przyjaźniejsze dla planisty Windows.</span></dd></div>
       <div><dt><span data-l="en">Watch out</span><span data-l="pl">Uwaga</span></dt><dd><span data-l="en">A weaker guarantee by design.</span><span data-l="pl">Z założenia słabsza gwarancja.</span></dd></div>
     </dl></div>
   </div>
-  <p class="cmp-note reveal"><span data-l="en">A restricted affinity mask also limits what CPU Sets can do for that process. Since 2.1, applying CPU Sets widens a stale hard affinity instead of silently fighting it.</span><span data-l="pl">Zawężona maska affinity ogranicza też działanie CPU Sets dla tego procesu. Od wersji 2.1 zastosowanie CPU Sets poszerza starą twardą affinity zamiast po cichu z nią walczyć.</span></p>
+  <p class="cmp-note"><span data-l="en">A restricted affinity mask also limits what CPU Sets can do for that process. Since 2.1, applying CPU Sets widens a stale hard affinity instead of silently fighting it.</span><span data-l="pl">Zawężona maska affinity ogranicza też działanie CPU Sets dla tego procesu. Od wersji 2.1 zastosowanie CPU Sets poszerza starą twardą affinity zamiast po cichu z nią walczyć.</span></p>
 </section>
 
 <section class="section" aria-labelledby="honest-h">
-  <p class="label reveal">04 · <span data-l="en">GOOD TO KNOW</span><span data-l="pl">WARTO WIEDZIEĆ</span></p>
-  <h2 id="honest-h" class="h-sm reveal"><span data-l="en">Honest<br><em>details.</em></span><span data-l="pl">Uczciwie,<br><em>bez ściemy.</em></span></h2>
-  <ul class="feats notes"><li class="glass glow feat reveal"><h3><span data-l="en">Identity-safe changes</span><span data-l="pl">Zmiany z weryfikacją tożsamości</span></h3><p><span data-l="en">Before every write PCO re-checks PID, start time, name and path. Recycled PIDs are refused, never guessed.</span><span data-l="pl">Przed każdym zapisem PCO sprawdza PID, czas startu, nazwę i ścieżkę. Powtórnie użyte PID-y są odrzucane, nigdy zgadywane.</span></p></li><li class="glass glow feat reveal"><h3><span data-l="en">Non-invasive</span><span data-l="pl">Nieinwazyjnie</span></h3><p><span data-l="en">No driver, service or kernel component, no memory reading and no DLL injection. Compatibility with anti-cheat isn't guaranteed; use with online games at your own risk.</span><span data-l="pl">Bez sterownika, usługi ani komponentu jądra, bez czytania pamięci i wstrzykiwania DLL. Zgodność z anty-cheatem nie jest gwarantowana; z grami online używasz na własne ryzyko.</span></p></li><li class="glass glow feat reveal"><h3><span data-l="en">No promises on speed</span><span data-l="pl">Bez obietnic wydajności</span></h3><p><span data-l="en">Gains depend on the workload and are never promised. Incorrect settings can reduce stability.</span><span data-l="pl">Zyski zależą od obciążenia i nie są obiecywane. Nieprawidłowe ustawienia mogą pogorszyć stabilność.</span></p></li><li class="glass glow feat reveal"><h3><span data-l="en">Honest limits</span><span data-l="pl">Uczciwe ograniczenia</span></h3><p><span data-l="en">The UI covers processor group 0 (the first 64 logical processors). Changes to elevated or protected processes may need administrator rights; otherwise Windows refuses and PCO reports it.</span><span data-l="pl">Interfejs obejmuje grupę procesorów 0 (pierwsze 64 procesory logiczne). Zmiany procesów podniesionych lub chronionych mogą wymagać administratora; inaczej Windows odmawia, a PCO to zgłasza.</span></p></li></ul>
+  <h2 id="honest-h" class="h-sm"><span data-l="en">Honest details</span><span data-l="pl">Uczciwie, bez ściemy</span></h2>
+  <ul class="feats notes"><li class="feat"><h3><span data-l="en">Identity-safe changes</span><span data-l="pl">Zmiany z weryfikacją tożsamości</span></h3><p><span data-l="en">Before every write PCO re-checks PID, start time, name and path. Recycled PIDs are refused, never guessed.</span><span data-l="pl">Przed każdym zapisem PCO sprawdza PID, czas startu, nazwę i ścieżkę. Powtórnie użyte PID-y są odrzucane, nigdy zgadywane.</span></p></li><li class="feat"><h3><span data-l="en">Non-invasive</span><span data-l="pl">Nieinwazyjnie</span></h3><p><span data-l="en">No driver, service or kernel component, no memory reading and no DLL injection. Compatibility with anti-cheat isn't guaranteed; use with online games at your own risk.</span><span data-l="pl">Bez sterownika, usługi ani komponentu jądra, bez czytania pamięci i wstrzykiwania DLL. Zgodność z anty-cheatem nie jest gwarantowana; z grami online używasz na własne ryzyko.</span></p></li><li class="feat"><h3><span data-l="en">No promises on speed</span><span data-l="pl">Bez obietnic wydajności</span></h3><p><span data-l="en">Gains depend on the workload and are never promised. Incorrect settings can reduce stability.</span><span data-l="pl">Zyski zależą od obciążenia i nie są obiecywane. Nieprawidłowe ustawienia mogą pogorszyć stabilność.</span></p></li><li class="feat"><h3><span data-l="en">Honest limits</span><span data-l="pl">Uczciwe ograniczenia</span></h3><p><span data-l="en">The UI covers processor group 0 (the first 64 logical processors). Changes to elevated or protected processes may need administrator rights; otherwise Windows refuses and PCO reports it.</span><span data-l="pl">Interfejs obejmuje grupę procesorów 0 (pierwsze 64 procesory logiczne). Zmiany procesów podniesionych lub chronionych mogą wymagać administratora; inaczej Windows odmawia, a PCO to zgłasza.</span></p></li></ul>
 </section>
 
 <section class="section" aria-labelledby="inst-h">
-  <p class="label reveal">05 · <span data-l="en">INSTALL &amp; SOURCE</span><span data-l="pl">INSTALACJA I KOD</span></p>
-  <h2 id="inst-h" class="h-sm reveal"><span data-l="en">Get<br><em>started.</em></span><span data-l="pl">Jak<br><em>zacząć.</em></span></h2>
-  <ol class="steps instsel"><li class="reveal"><b>01</b><span><span data-l="en">Download <b>ProcessCoreOptimizer_Setup_2.1.1.exe</b> from GitHub Releases. Optionally compare its SHA-256:</span><span data-l="pl">Pobierz <b>ProcessCoreOptimizer_Setup_2.1.1.exe</b> z wydań na GitHubie. Opcjonalnie porównaj jego SHA-256:</span><code class="sha">432CD90F362B4A16E9C762358C8AD1260594640A405944515E70D2A9958BA4DB</code></span></li><li class="reveal"><b>02</b><span><span data-l="en">Run it on Windows 10/11 x64. Nothing else to install: the .NET runtime is built in. The installer isn't code-signed yet, so SmartScreen may ask for confirmation on first run.</span><span data-l="pl">Uruchom na Windows 10/11 x64. Nic więcej nie trzeba instalować: środowisko .NET jest wbudowane. Instalator nie jest jeszcze podpisany, więc SmartScreen może poprosić o potwierdzenie przy pierwszym uruchomieniu.</span></span></li><li class="reveal"><b>03</b><span><span data-l="en">Upgrading from 2.0 or 2.1.0? Just run the installer: it updates in place and keeps your profiles in %APPDATA%\ProcessCoreOptimizer. From 1.3.0, uninstall the old version first.</span><span data-l="pl">Masz 2.0 lub 2.1.0? Po prostu uruchom instalator: zaktualizuje aplikację w miejscu i zachowa profile w %APPDATA%\ProcessCoreOptimizer. Z wersji 1.3.0 najpierw odinstaluj starą wersję.</span></span></li></ol>
-  <p class="buttons reveal"><a class="btn" href="https://github.com/9Erza/ProcessCoreOptimizer/releases/tag/v2.1.1" rel="noopener"><span data-l="en">Release notes 2.1.1</span><span data-l="pl">Informacje o wydaniu 2.1.1</span></a><a class="btn ghost-link" href="https://github.com/9Erza/ProcessCoreOptimizer" rel="noopener"><span data-l="en">Source code &amp; docs</span><span data-l="pl">Kod i dokumentacja</span></a><a class="btn ghost-link" href="https://github.com/9Erza/ProcessCoreOptimizer/issues" rel="noopener"><span data-l="en">Report an issue</span><span data-l="pl">Zgłoś problem</span></a></p>
+  <h2 id="inst-h" class="h-sm"><span data-l="en">Get started</span><span data-l="pl">Jak zacząć</span></h2>
+  <ol class="steps instsel"><li><b>1</b><span><span data-l="en">Download <b data-gh="ProcessCoreOptimizer file">ProcessCoreOptimizer_Setup_2.1.1.exe</b> from GitHub Releases. Optionally compare its SHA-256:</span><span data-l="pl">Pobierz <b data-gh="ProcessCoreOptimizer file">ProcessCoreOptimizer_Setup_2.1.1.exe</b> z wydań na GitHubie. Opcjonalnie porównaj jego SHA-256:</span><code class="sha" data-gh="ProcessCoreOptimizer sha">432cd90f362b4a16e9c762358c8ad1260594640a405944515e70d2a9958ba4db</code></span></li><li><b>2</b><span><span data-l="en">Run it on Windows 10/11 x64. Nothing else to install: the .NET runtime is built in. The installer isn't code-signed yet, so SmartScreen may ask for confirmation on first run.</span><span data-l="pl">Uruchom na Windows 10/11 x64. Nic więcej nie trzeba instalować: środowisko .NET jest wbudowane. Instalator nie jest jeszcze podpisany, więc SmartScreen może poprosić o potwierdzenie przy pierwszym uruchomieniu.</span></span></li><li><b>3</b><span><span data-l="en">Upgrading from 2.0 or 2.1.0? Just run the installer: it updates in place and keeps your profiles in %APPDATA%\ProcessCoreOptimizer. From 1.3.0, uninstall the old version first.</span><span data-l="pl">Masz 2.0 lub 2.1.0? Po prostu uruchom instalator: zaktualizuje aplikację w miejscu i zachowa profile w %APPDATA%\ProcessCoreOptimizer. Z wersji 1.3.0 najpierw odinstaluj starą wersję.</span></span></li></ol>
+  <p class="buttons"><a class="btn" data-gh-href="ProcessCoreOptimizer notes" href="https://github.com/9Erza/ProcessCoreOptimizer/releases/tag/v2.1.1" rel="noopener"><span data-l="en">Release notes <span data-gh="ProcessCoreOptimizer version">2.1.1</span></span><span data-l="pl">Informacje o wydaniu <span data-gh="ProcessCoreOptimizer version">2.1.1</span></span></a><a class="btn ghost-link" href="https://github.com/9Erza/ProcessCoreOptimizer" rel="noopener"><span data-l="en">Source code &amp; docs</span><span data-l="pl">Kod i dokumentacja</span></a><a class="btn ghost-link" href="https://github.com/9Erza/ProcessCoreOptimizer/issues" rel="noopener"><span data-l="en">Report an issue</span><span data-l="pl">Zgłoś problem</span></a></p>
 </section>
 
 <section class="section contact" aria-labelledby="sup-h">
-  <p class="label reveal">06 · <span data-l="en">SUPPORT</span><span data-l="pl">WSPARCIE</span></p>
-  <h2 id="sup-h" class="h-sm reveal"><span data-l="en">Like it?<br><em>Buy me a coffee.</em></span><span data-l="pl">Podoba się?<br><em>Postaw mi kawę.</em></span></h2>
-  <p class="lead reveal"><span data-l="en">Process Core Optimizer is a hobby project made by one person, free and MIT licensed. If it's useful to you, a coffee or a GitHub star helps. Entirely voluntary, nothing is locked behind it.</span><span data-l="pl">Process Core Optimizer to hobbystyczny projekt jednej osoby, darmowy, na licencji MIT. Jeśli Ci się przydaje, kawa albo gwiazdka na GitHubie pomaga. Całkowicie dobrowolnie, nic nie jest za to odblokowywane.</span></p>
-  <p class="buttons reveal"><a class="btn" href="https://buymeacoffee.com/9erza" rel="noopener">☕ Buy Me a Coffee</a><a class="btn ghost-link" href="../framehub/"><span data-l="en">See also: FrameHub</span><span data-l="pl">Zobacz też: FrameHub</span> <span aria-hidden="true">→</span></a></p>
+  <h2 id="sup-h" class="h-sm"><span data-l="en">Like it? Buy me a coffee</span><span data-l="pl">Podoba się? Postaw mi kawę</span></h2>
+  <p class="lead"><span data-l="en">Process Core Optimizer is a hobby project made by one person, free and MIT licensed. If it's useful to you, a coffee or a GitHub star helps. Entirely voluntary, nothing is locked behind it.</span><span data-l="pl">Process Core Optimizer to hobbystyczny projekt jednej osoby, darmowy, na licencji MIT. Jeśli Ci się przydaje, kawa albo gwiazdka na GitHubie pomaga. Całkowicie dobrowolnie, nic nie jest za to odblokowywane.</span></p>
+  <p class="buttons"><a class="btn" href="https://buymeacoffee.com/9erza" rel="noopener">Buy Me a Coffee</a><a class="btn ghost-link" href="../framehub/"><span data-l="en">See also: FrameHub</span><span data-l="pl">Zobacz też: FrameHub</span></a></p>
 </section>
 
 </main>
-<footer class="foot"><p class="brand-s">ERZA STUDIO</p><nav aria-label="Footer" data-al-en="Footer" data-al-pl="Stopka"><a href="../">Studio</a><a href="../flaskle/">Flaskle</a><a href="../sippo/">Sippo</a><a href="../framehub/">FrameHub</a><a href="../pco/" aria-current="page">PCO</a><a href="../affix/">Affix</a><a href="../flaskle/privacy/"><span data-l="en">Privacy policy</span><span data-l="pl">Polityka prywatności</span></a><a href="mailto:contact@erza.studio">contact@erza.studio</a></nav><p class="muted">© Erza Studio</p></footer>
+<footer class="foot">
+  <p class="brand"><svg class="mark" viewBox="0 0 24 32" width="24" height="32" aria-hidden="true"><path d="M8 2h8v6l4 4v14a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V12l4-4z" fill="#0d4650"/><path d="M4 14h16v5H4z" fill="#ffc93c"/><path d="M4 19h16v5H4z" fill="#ff6b3d"/><path d="M4 24h16v2a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#a78bff"/><path d="M8 2h8v6l4 4v14a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V12l4-4z" fill="none" stroke="#eef6f4" stroke-width="2"/></svg>Erza Studio</p>
+  <nav aria-label="Footer" data-al-en="Footer" data-al-pl="Stopka"><a href="../flaskle/">Flaskle</a><a href="../sippo/">Sippo</a><a href="../playtape/">PlayTape</a><a href="../framehub/">FrameHub</a><a href="../pco/">PCO</a><a href="../affix/">Affix</a><a href="../#releases"><span data-l="en">Releases</span><span data-l="pl">Wydania</span></a><a href="https://github.com/9Erza" rel="noopener">GitHub</a><a href="https://buymeacoffee.com/9erza" rel="noopener"><span data-l="en">Buy me a coffee</span><span data-l="pl">Postaw mi kawę</span></a><a href="../flaskle/privacy/"><span data-l="en">Flaskle privacy policy</span><span data-l="pl">Prywatność Flaskle</span></a><a href="mailto:contact@erza.studio">contact@erza.studio</a></nav>
+</footer>
 <script src="../studio.js" defer></script>
 </body>
 </html>
