@@ -24,3 +24,7 @@ Run `node scripts/check.mjs` after editing: it checks the sync logic and that in
 Every page carries English and Polish in the same HTML; the switch changes `data-lang` on `<html>` and CSS shows the matching `data-l` elements. The browser language decides on the first visit, a click on the switch is remembered in `localStorage`.
 
 System fonts only. The pages make no external requests.
+
+## Sippo legal pages
+
+`/sippo/privacy/` and `/sippo/terms/` are generated from `tools/site/legal_text.py` in the Sippo repository.
