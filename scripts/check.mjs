@@ -15,7 +15,7 @@ const app = pick([rel("v1<", "2026-01-02T00:00:00Z", false, "a.exe")]);
 assert.equal(fill('<b data-gh="A version">0</b><a data-gh-href="A download" href="#">', { A: app }), '<b data-gh="A version">1&lt;</b><a data-gh-href="A download" href="https://x/a.exe">');
 assert.throws(() => fill('<b data-gh="B version">0</b>', { A: app }), /No "version" for B/);
 
-for (const page of ["index.html", "404.html", ...["flaskle", "flaskle/privacy", "sippo", "playtape", "framehub", "pco", "affix"].map((d) => `${d}/index.html`)]) {
+for (const page of ["index.html", "404.html", ...["flaskle", "flaskle/privacy", "sippo", "playtape", "framehub", "pco", "affix", "screenry"].map((d) => `${d}/index.html`)]) {
   const html = readFileSync(page, "utf8");
   assert.doesNotMatch(html, /href="#"/, `${page}: empty link`);
   for (const [, url] of html.matchAll(/\s(?:href|src)="(?!https?:|mailto:|#)([^"?#]*)/g)) {

@@ -4,11 +4,11 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
 const OWNER = "9Erza";
-const PAGES = ["index.html", "playtape/index.html", "framehub/index.html", "pco/index.html", "affix/index.html"];
+const PAGES = ["index.html", "playtape/index.html", "framehub/index.html", "pco/index.html", "affix/index.html", "screenry/index.html"];
 // Repositories with their own page here; any other public repository with a release links to GitHub.
 const LOCAL = {
   PlayTape: ["PlayTape", "playtape"], FrameHub: ["FrameHub", "framehub"],
-  ProcessCoreOptimizer: ["Process Core Optimizer", "pco"], Affix: ["Affix", "affix"],
+  ProcessCoreOptimizer: ["Process Core Optimizer", "pco"], Affix: ["Affix", "affix"], Screenry: ["Screenry", "screenry"],
 };
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -19,7 +19,8 @@ export function pick(releases) {
     .sort((a, b) => b.published_at.localeCompare(a.published_at));
   const r = ready.find((x) => !x.prerelease) ?? ready[0];
   if (!r) return null;
-  const file = r.assets.find((a) => /\.exe$/i.test(a.name)) ?? r.assets.find((a) => /\.zip$/i.test(a.name));
+  // An installer first, when there is also a portable .exe.
+  const file = r.assets.find((a) => /setup.*\.exe$/i.test(a.name)) ?? r.assets.find((a) => /\.exe$/i.test(a.name)) ?? r.assets.find((a) => /\.zip$/i.test(a.name));
   return {
     version: r.tag_name.replace(/^v/, ""), date: r.published_at, notes: r.html_url,
     file: file.name, download: file.browser_download_url, sha: (file.digest ?? "").replace("sha256:", ""),
