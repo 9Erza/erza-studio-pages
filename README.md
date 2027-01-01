@@ -2,8 +2,8 @@
 
 Static website of Erza Studio, served with GitHub Pages at <https://erza.studio>. No build step and no dependencies: edit the HTML, `studio.css` and `studio.js`, then commit.
 
-- `/`: hero with all seven apps, equal project cards, latest releases, about and contact.
-- `/playtape/`, `/framehub/`, `/pco/`, `/affix/`, `/screenry/`, `/sippo/`, `/flaskle/`: app pages.
+- `/`: hero with all eight apps, equal project cards, latest releases, about and contact.
+- `/playtape/`, `/framehub/`, `/pco/`, `/affix/`, `/screenry/`, `/deckflux/`, `/sippo/`, `/flaskle/`: app pages.
 - `/flaskle/privacy/`: Flaskle privacy policy. `/sortpuzzle/` only redirects to Flaskle.
 
 ## Versions come from GitHub

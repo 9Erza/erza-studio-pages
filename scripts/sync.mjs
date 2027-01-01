@@ -4,11 +4,11 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
 const OWNER = "9Erza";
-const PAGES = ["index.html", "playtape/index.html", "framehub/index.html", "pco/index.html", "affix/index.html", "screenry/index.html"];
+const PAGES = ["index.html", "playtape/index.html", "framehub/index.html", "pco/index.html", "affix/index.html", "screenry/index.html", "deckflux/index.html"];
 // Repositories with their own page here; any other public repository with a release links to GitHub.
 const LOCAL = {
   PlayTape: ["PlayTape", "playtape"], FrameHub: ["FrameHub", "framehub"],
-  ProcessCoreOptimizer: ["Process Core Optimizer", "pco"], Affix: ["Affix", "affix"], Screenry: ["Screenry", "screenry"],
+  ProcessCoreOptimizer: ["Process Core Optimizer", "pco"], Affix: ["Affix", "affix"], Screenry: ["Screenry", "screenry"], DeckFlux: ["DeckFlux", "deckflux"],
 };
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
