@@ -158,5 +158,24 @@
 </footer>
 
 <script src="studio.js" defer></script>
+<script>
+  document.addEventListener('erza:lang', () => {
+    const wide = matchMedia('(min-width: 1400px)');
+    if (!wide.matches || document.querySelector('script[data-name="BMC-Widget"]')) return;
+
+    const widget = document.createElement('script');
+    widget.setAttribute('data-cfasync', 'false');
+    Object.assign(widget.dataset, {
+      name: 'BMC-Widget', id: '9Erza',
+      description: 'Support me on Buy me a coffee!',
+      message: document.documentElement.dataset.lang === 'pl'
+        ? 'Podobają Ci się moje projekty? Postaw mi kawę! ☕💜'
+        : 'Enjoying my projects? Support my open-source work and indie game development with a coffee! ☕💜',
+      color: '#BD5FFF', position: 'Right', x_margin: '18', y_margin: '18'
+    });
+    widget.src = 'https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js';
+    document.body.appendChild(widget);
+  }, { once: true });
+</script>
 </body>
 </html>
